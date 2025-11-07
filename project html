@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domestic Violence Support</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5; }
+    header { background:#e74c3c; color:white; padding:20px; text-align:center; }
+    nav { display:flex; justify-content:center; background:#c0392b; }
+    nav button { background:none; border:none; color:white; padding:15px 20px; cursor:pointer; font-size:16px; }
+    nav button.active { background:#922b21; }
+    section { display:none; padding:20px; }
+    section.active { display:block; }
+    h2 { color:#e74c3c; }
+    input, select, textarea, button { margin:5px 0; padding:8px; width:100%; max-width:400px; }
+    .card { background:white; padding:15px; margin:10px 0; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Gender-Responsive Domestic Violence Support</h1>
+</header>
+
+<nav>
+  <button class="tablink active" onclick="openTab(event,'Victim')">Victim/Survivor</button>
+  <button class="tablink" onclick="openTab(event,'Counsellor')">Counsellor</button>
+  <button class="tablink" onclick="openTab(event,'Legal')">Legal Advisor</button>
+  <button class="tablink" onclick="openTab(event,'Admin')">Admin</button>
+</nav>
+
+<!-- Victim/Survivor Section -->
+<section id="Victim" class="active">
+  <h2>Victim/Survivor Resources</h2>
+  <div class="card">
+    <h3>Emergency Contacts</h3>
+    <p>Police: 100</p>
+    <p>Domestic Violence Helpline: 1800-123-456</p>
+  </div>
+  <div class="card">
+    <h3>Legal Rights</h3>
+    <ul>
+      <li>Right to Protection</li>
+      <li>Right to Shelter</li>
+      <li>Right to Medical Care</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Contact Counsellor</h3>
+    <form id="victimForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Describe your situation" required></textarea>
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- Counsellor Section -->
+<section id="Counsellor">
+  <h2>Counsellor Dashboard</h2>
+  <div class="card">
+    <h3>Support Requests</h3>
+    <p>No new requests.</p>
+  </div>
+  <div class="card">
+    <h3>Guidance Tips</h3>
+    <ul>
+      <li>Listen actively and empathetically</li>
+      <li>Provide safety planning advice</li>
+      <li>Refer to legal and medical resources</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Legal Advisor Section -->
+<section id="Legal">
+  <h2>Legal Advisor Dashboard</h2>
+  <div class="card">
+    <h3>Legal Guidance</h3>
+    <p>Assist victims with protection orders, custody, and filing complaints.</p>
+  </div>
+  <div class="card">
+    <h3>Update Legal Resources</h3>
+    <p>Keep laws, rights, and procedures up to date.</p>
+  </div>
+</section>
+
+<!-- Admin Section -->
+<section id="Admin">
+  <h2>Admin Panel</h2>
+  <div class="card">
+    <h3>Manage Users</h3>
+    <p>Add, edit, or remove users (Victims, Counsellors, Legal Advisors).</p>
+  </div>
+  <div class="card">
+    <h3>Manage Content</h3>
+    <p>Update resources, contacts, and legal information.</p>
+  </div>
+  <div class="card">
+    <h3>Data Security</h3>
+    <p>Ensure confidential data protection.</p>
+  </div>
+</section>
+
+<script>
+  function openTab(evt, tabName) {
+    var i, sections, tablinks;
+    sections = document.querySelectorAll("section");
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(tabName).classList.add("active");
+    
+    tablinks = document.querySelectorAll(".tablink");
+    tablinks.forEach(btn => btn.classList.remove("active"));
+    evt.currentTarget.classList.add("active");
+  }
+
+  // Example form submission (just shows alert)
+  document.getElementById("victimForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Your request has been submitted. A counsellor will contact you.");
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
